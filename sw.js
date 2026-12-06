@@ -1,6 +1,6 @@
 // Claus' daglige – service worker
 // Tæl versionen op ved hver ny udgave (cb-v1-0 -> cb-v1-1 ...), så opdateringer slår igennem.
-const CACHE = 'cb-v1-1';
+const CACHE = 'cb-v1-2';
 const PREFIX = 'cb-';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
