@@ -53,6 +53,7 @@ main{padding:14px 14px calc(100px + env(safe-area-inset-bottom));max-width:560px
 .rep+.rep{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
 .rephead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .rephead b{font-size:19px;font-weight:600}
+.item.rep .rephead{align-items:center;gap:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .chip{background:var(--bg);border-radius:20px;padding:8px 14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;border:0;font-size:16px;min-height:42px}
 .chip.armed{background:#f6d4d4;color:#8a1c1c}
@@ -73,6 +74,7 @@ main{padding:14px 14px calc(100px + env(safe-area-inset-bottom));max-width:560px
 .list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border-bottom:0}
 .list li span:last-child{font-weight:600;text-align:right}
+.list li .muted{font-weight:400}
 .week{display:grid;grid-template-columns:54px repeat(7,1fr);gap:6px;align-items:center;margin-bottom:6px}
 .week .lbl{font-size:13px;color:var(--muted)}
 .dot{aspect-ratio:1;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
@@ -112,9 +114,40 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
 ol.guide{padding-left:22px;margin:6px 0}
 ol.guide li{margin:6px 0}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav.tabs button{flex:1;min-height:66px;background:none;border:0;border-top:3px solid transparent;color:#9fb0c0;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-nav.tabs button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs button.on{color:#fff;border-top-color:var(--green)}
+nav.tabs{padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;min-height:62px;background:none;border:0;border-radius:var(--r);color:#b9c6d2;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0}
+nav.tabs button i{font-style:normal;font-size:25px;line-height:1.1;filter:saturate(.85)}
+nav.tabs button.on{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 -3px 0 var(--green)}
+nav.tabs button.on i{filter:none}
+.gh{display:flex;align-items:center;gap:10px;margin:20px 2px 10px;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.gh .gi{font-size:30px;letter-spacing:0;line-height:1}
+.gh:first-of-type{margin-top:6px}
+.item{background:#fff;border-radius:var(--r);margin-bottom:10px;padding:4px 16px}
+.item .check{border-bottom:0;min-height:68px}
+.item.rep{padding:14px 16px}
+.rep+.rep{border-top:0;margin-top:0;padding-top:14px}
+.streak{margin-left:auto;text-align:right;flex:none;line-height:1.1}
+.streak b{font-size:22px;font-weight:700}
+.streak small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.seg{display:flex;background:var(--bg);border-radius:var(--r);padding:4px;gap:4px}
+.seg button{flex:1;min-height:52px;border:0;border-radius:8px;background:none;font-size:17px;font-weight:600;color:var(--navy)}
+.seg button.on{background:var(--blue);color:#fff}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields .field{margin:0}
+input.num{width:100%;min-height:56px;border:2px solid var(--line);border-radius:var(--r);padding:10px 12px;font-size:22px;font-weight:600;background:#fff}
+input.num:focus{outline:none;border-color:var(--blue)}
+input[type=date]{width:100%;min-height:52px;border:2px solid var(--line);border-radius:var(--r);padding:10px 12px;font-size:18px;background:#fff}
+.ride{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;text-align:left;font-size:16px}
+.ride:last-child{border-bottom:0}
+.ride .rt{font-size:26px;flex:none}
+.ride b{display:block;font-size:18px;font-weight:600}
+.ride span.m{color:var(--muted);font-size:14px}
+.ride .sp{margin-left:auto;text-align:right;font-weight:600;flex:none}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--bg);color:var(--blue);vertical-align:2px;margin-left:6px}
+.badge.racer{background:#dfe7f4}
+.badge.gravel{background:#e3efe4;color:#24733a}
+.rideday{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rideday:last-of-type{border-bottom:0}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .2s;font-size:16px;max-width:90%;text-align:center;z-index:20}
 .toast.show{opacity:1}
 </style>
@@ -123,25 +156,30 @@ nav.tabs button.on{color:#fff;border-top-color:var(--green)}
 <header class="top"><h1 id="title">Claus' daglige</h1><p id="sub"></p></header>
 <main id="main"></main>
 <nav class="tabs">
-  <button data-tab="idag" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-5"/></svg>I dag</button>
-  <button data-tab="traen"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Træn</button>
-  <button data-tab="stat"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</button>
-  <button data-tab="mere"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mere</button>
+  <button data-tab="idag" class="on"><i>✅</i>I dag</button>
+  <button data-tab="traen"><i>⏱️</i>Træn</button>
+  <button data-tab="cykel"><i>🚴‍♂️</i>Cykel</button>
+  <button data-tab="stat"><i>📈</i>Statistik</button>
+  <button data-tab="mere"><i>⚙️</i>Mere</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
 'use strict';
 const KEY = 'claus-daglige-cb';
-const VERSION = '1.0';
+const VERSION = '1.1';
+const SCHEMA = 3;
 const DEF_EX = [
-  {id:'m1', name:'Open book h/v', type:'check', group:'Mobilitet'},
-  {id:'m2', name:'Glutebridge', type:'check', group:'Mobilitet'},
-  {id:'m3', name:'Deadbug', type:'check', group:'Mobilitet'},
-  {id:'m4', name:'Krum/svaj', type:'check', group:'Mobilitet'},
-  {id:'m5', name:'Cobra/baby', type:'check', group:'Mobilitet'},
+  {id:'m1', name:'Open book h/v', type:'check', group:'Smidighed'},
+  {id:'m2', name:'Glutebridge', type:'check', group:'Smidighed'},
+  {id:'m3', name:'Deadbug', type:'check', group:'Smidighed'},
+  {id:'m4', name:'Krum/svaj', type:'check', group:'Smidighed'},
+  {id:'m5', name:'Cobra/baby', type:'check', group:'Smidighed'},
   {id:'s1', name:'Armstrækninger', type:'reps', group:'Styrke', rounds:2, reps:10}
 ];
-const DEF_SET = {pause:60, reminder:'07:00', sound:true, vibrate:true};
+const DEF_SET = {pause:60, reminder:'07:00', sound:true, vibrate:true, rideType:'racer'};
+const GROUP_ICON = {Smidighed:'💃', Mobilitet:'💃', Styrke:'🏋️‍♂️', Cykel:'🚴‍♂️'};
+const gIcon = g => GROUP_ICON[g] || '🎯';
+const RIDE_TYPES = {gravel:'Gravel', racer:'Racer'};
 const DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 const DAYS_SHORT = ['M','T','O','T','F','L','S'];
 const MONTHS = ['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
@@ -167,7 +205,7 @@ const nowHM = () => { const d = new Date(); return pad(d.getHours())+':'+pad(d.g
 const plural = (n, one, many) => n+' '+(n===1?one:many);
 
 /* ---------- data: standard, migration, indlæsning ---------- */
-function defaults(){ return {v:2, exercises:clone(DEF_EX).map(e=>({...e, upd:0})), checks:{}, vals:{}, rest:{}, sessions:[], settings:{...DEF_SET}}; }
+function defaults(){ return {v:SCHEMA, exercises:clone(DEF_EX).map(e=>({...e, upd:0})), checks:{}, vals:{}, rest:{}, sessions:[], rides:[], settings:{...DEF_SET}}; }
 
 // Migration må aldrig slette data: ukendte felter bevares, gamle felter bliver liggende.
 function migrate(raw){
@@ -176,13 +214,16 @@ function migrate(raw){
   if (from < 2) {
     if (isObj(D.counts) && !isObj(D.vals)) D.vals = clone(D.counts); // v1-tællere -> v2-værdier
   }
+  if (from < 3 && Array.isArray(D.exercises)) {
+    D.exercises.forEach(e => { if (isObj(e) && e.group === 'Mobilitet') e.group = 'Smidighed'; }); // v3: Mobilitet hedder nu Smidighed
+  }
   if (!Array.isArray(D.exercises) || !D.exercises.length) D.exercises = clone(DEF_EX).map(e=>({...e, upd:0}));
   D.exercises = D.exercises.filter(isObj);
   D.exercises.forEach(e => {
     if (!e.id) e.id = uid();
     if (!e.name) e.name = 'Øvelse';
     if (e.type !== 'reps') e.type = 'check';
-    if (!e.group) e.group = e.type === 'reps' ? 'Styrke' : 'Mobilitet';
+    if (!e.group) e.group = e.type === 'reps' ? 'Styrke' : 'Smidighed';
     if (e.type === 'reps') { e.rounds = Math.max(1, +e.rounds || 2); e.reps = Math.max(1, +e.reps || 10); }
     if (typeof e.upd !== 'number') e.upd = 0;
   });
@@ -197,8 +238,16 @@ function migrate(raw){
   if (!Array.isArray(D.sessions)) D.sessions = [];
   D.sessions = D.sessions.filter(isObj);
   D.sessions.forEach(s => { if (!s.id) s.id = uid(); });
+  if (!Array.isArray(D.rides)) D.rides = [];
+  D.rides = D.rides.filter(r => isObj(r) && /^\d{4}-\d{2}-\d{2}$/.test(r.date));
+  D.rides.forEach(r => {
+    if (!r.id) r.id = uid();
+    r.km = Math.max(0, +r.km || 0); r.sec = Math.max(0, Math.round(+r.sec || 0)); r.hm = Math.max(0, Math.round(+r.hm || 0));
+    if (!RIDE_TYPES[r.type]) r.type = 'racer';
+    if (typeof r.upd !== 'number') r.upd = 0;
+  });
   D.settings = {...DEF_SET, ...(isObj(D.settings) ? D.settings : {})};
-  D.v = 2;
+  D.v = SCHEMA;
   return D;
 }
 
@@ -210,17 +259,20 @@ function load(){
   try { raw = JSON.parse(s); }
   catch(e) { try { localStorage.setItem(KEY+'-ulaeselig-'+Date.now(), s); } catch(_){} return defaults(); }
   if (!isObj(raw)) { try { localStorage.setItem(KEY+'-ulaeselig-'+Date.now(), s); } catch(_){} return defaults(); }
-  if (!(+raw.v >= 2)) { try { localStorage.setItem(KEY+'-foer-v2', s); } catch(_){} }
+  if (!(+raw.v >= SCHEMA)) { try { localStorage.setItem(KEY+'-foer-v'+SCHEMA, s); } catch(_){} }
   return migrate(raw);
 }
 
 /* ---------- logik ---------- */
 const visible = D => D.exercises.filter(e => !e.hidden);
 const isRest = (D,s) => !!D.rest[s];
+const rides = D => D.rides.filter(r => !r.deleted);
+const ridesOn = (D,s) => rides(D).filter(r => r.date === s);
 function isActive(D,s){
   const c = D.checks[s]; if (c && Object.values(c).some(Boolean)) return true;
   const v = D.vals[s];   if (v && Object.values(v).some(a => sum(a) > 0)) return true;
-  return D.sessions.some(x => x.date === s && x.done);
+  if (D.sessions.some(x => x.date === s && x.done)) return true;
+  return D.rides.some(r => !r.deleted && r.date === s && (r.km > 0 || r.sec > 0));
 }
 function exDone(D,s,e){ return e.type === 'check' ? !!(D.checks[s] && D.checks[s][e.id]) : sum(D.vals[s] && D.vals[s][e.id]) >= e.rounds*e.reps; }
 function progress(D,s){ const ex = visible(D); return {done: ex.filter(e => exDone(D,s,e)).length, total: ex.length}; }
@@ -232,28 +284,56 @@ function status(D,s){
   return 'none';
 }
 function firstDate(D){
-  const keys = [...Object.keys(D.checks), ...Object.keys(D.vals), ...Object.keys(D.rest), ...D.sessions.map(s=>s.date)].filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k));
+  const keys = [...Object.keys(D.checks), ...Object.keys(D.vals), ...Object.keys(D.rest), ...D.sessions.map(s=>s.date), ...rides(D).map(r=>r.date)].filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k));
   return keys.length ? keys.sort()[0] : null;
 }
 // En dag tæller, hvis den er afkrydset, har en værdi eller en gennemført session. Hviledage afbryder ikke.
 // I dag afbryder ikke, før dagen er gået.
-function streaks(D,t){
+function streakBy(D,t,pred){
   const f = firstDate(D);
   if (!f || f > t) return {current:0, longest:0};
   let cur = 0, s = t;
-  if (!isActive(D,s) && !isRest(D,s)) s = addDays(s,-1);
+  if (!pred(s) && !isRest(D,s)) s = addDays(s,-1);
   while (s >= f) {
-    if (isActive(D,s)) cur++;
+    if (pred(s)) cur++;
     else if (!isRest(D,s)) break;
     s = addDays(s,-1);
   }
   let run = 0, longest = 0;
   for (let d = f; d <= t; d = addDays(d,1)) {
-    if (isActive(D,d)) { run++; if (run > longest) longest = run; }
+    if (pred(d)) { run++; if (run > longest) longest = run; }
     else if (isRest(D,d)) {}
     else if (d !== t) run = 0;
   }
   return {current:cur, longest};
+}
+const streaks = (D,t) => streakBy(D, t, s => isActive(D,s));
+// Streak pr. øvelse (som i golfappen): dage i træk hvor netop denne øvelse er lavet.
+function exStreak(D,t,e){
+  return streakBy(D, t, s => e.type === 'check' ? !!(D.checks[s] && D.checks[s][e.id]) : sum(D.vals[s] && D.vals[s][e.id]) > 0);
+}
+// Cykelture
+function rideSum(list){
+  const r = {n:list.length, km:0, sec:0, hm:0};
+  list.forEach(x => { r.km += x.km; r.sec += x.sec; r.hm += x.hm; });
+  r.kmh = r.sec ? r.km / (r.sec/3600) : 0;
+  return r;
+}
+function ridePeriod(D,t,p){
+  const all = rides(D);
+  if (p === 'uge') { const m = monday(t); return all.filter(r => r.date >= m && r.date <= t); }
+  if (p === 'maaned') return all.filter(r => r.date.slice(0,7) === t.slice(0,7));
+  if (p === 'aar') return all.filter(r => r.date.slice(0,4) === t.slice(0,4));
+  return all;
+}
+function rideRecords(D){
+  const all = rides(D), best = (f, ok) => all.filter(ok || (() => true)).reduce((b,r) => (!b || f(r) > f(b)) ? r : b, null);
+  return {
+    km: best(r => r.km, r => r.km > 0),
+    hm: best(r => r.hm, r => r.hm > 0),
+    sec: best(r => r.sec, r => r.sec > 0),
+    kmh: best(r => r.km/(r.sec/3600), r => r.sec >= 1800 && r.km >= 10)
+  };
 }
 function stats(D,t){
   const f = firstDate(D);
@@ -285,7 +365,7 @@ function stats(D,t){
 function merge(A, Bin){
   const B = migrate(clone(Bin));
   const R = clone(A);
-  const n = {ex:0, days:0, sessions:0};
+  const n = {ex:0, days:0, sessions:0, rides:0};
   const byId = new Map(R.exercises.map(e => [e.id, e]));
   B.exercises.forEach(e => {
     const a = byId.get(e.id);
@@ -302,6 +382,15 @@ function merge(A, Bin){
   const sid = new Set(R.sessions.map(s => s.id));
   B.sessions.forEach(s => { if (!sid.has(s.id)) { R.sessions.push(s); sid.add(s.id); n.sessions++; } });
   R.sessions.sort((x,y) => (x.start||0) - (y.start||0));
+  if (!Array.isArray(R.rides)) R.rides = [];
+  n.rides = 0;
+  const rid = new Map(R.rides.map(r => [r.id, r]));
+  B.rides.forEach(r => {
+    const a = rid.get(r.id);
+    if (!a) { R.rides.push(clone(r)); rid.set(r.id, r); if (!r.deleted) n.rides++; }
+    else if ((r.upd||0) > (a.upd||0)) Object.assign(a, clone(r));
+  });
+  R.rides.sort((x,y) => x.date < y.date ? -1 : x.date > y.date ? 1 : (x.upd||0) - (y.upd||0));
   n.days = touched.size;
   return {data:R, n};
 }
@@ -351,6 +440,8 @@ let installEvt = null;
 let armed = {key:null, until:0};
 const drafts = {};
 let newEx = {name:'', type:'check'};
+let rideForm = null;
+let ridePeriodSel = 'aar';
 
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(D)); } catch(e) { toast('Kunne ikke gemme – er telefonens lager fuldt?'); } }
 let toastT;
@@ -360,48 +451,71 @@ const exById = id => D.exercises.find(e => e.id === id) || {name:'?'};
 const CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ---------- visninger ---------- */
+function fireHtml(sk){
+  return `<span class="streak"><b>${sk.current ? '🔥 ' : ''}${sk.current}</b><small>rekord ${sk.longest}</small></span>`;
+}
+const fmtKm = n => { const d = n >= 1000 ? 0 : 1; try { return n.toLocaleString('da-DK', {minimumFractionDigits:d, maximumFractionDigits:d}); } catch(e) { return n.toFixed(d).replace('.', ','); } };
+const fmtHM = sec => { const tm = Math.round(sec/60); return Math.floor(tm/60)+':'+pad(tm%60); };
+const fmtInt = n => Math.round(n).toLocaleString('da-DK');
+function rideLine(r){
+  const sp = r.sec && r.km ? fmtKm(r.km/(r.sec/3600))+' km/t' : '';
+  return `<b>${fmtKm(r.km)} km<span class="badge ${r.type}">${RIDE_TYPES[r.type]}</span></b><span class="m">${r.sec ? fmtHM(r.sec)+' t' : '–'} · ${fmtInt(r.hm)} hm${sp ? ' · '+sp : ''}</span>`;
+}
+
 function vIdag(){
   const s = dayView, t = todayStr(), st = status(D,s), p = progress(D,s);
   const cur = streaks(D,t).current;
+  const pct = p.total ? Math.round(p.done/p.total*100) : 0;
   let banner;
-  if (st === 'full') banner = `<div class="banner done">Dagens program er klaret${s===t?' – godt gået':''}${cur>1?`<small>Streak: ${cur} dage i træk</small>`:''}</div>`;
-  else if (st === 'rest') banner = `<div class="banner rest">Hviledag<small>Din streak er sikker</small></div>`;
+  if (st === 'full') banner = `<div class="banner done">🎉 Dagens program er klaret${s===t?' – godt gået':''}${cur>1?`<small>🔥 ${cur} dage i træk</small>`:''}</div>`;
+  else if (st === 'rest') banner = `<div class="banner rest">😴 Hviledag<small>Din streak er sikker</small></div>`;
   else if (s === t) {
     const late = nowHM() >= D.settings.reminder;
-    banner = `<div class="banner${late && st==='none' ? ' late' : ''}">${st==='part' ? 'I gang – '+p.done+' af '+p.total+' lavet' : 'Ikke lavet endnu i dag'}${cur ? `<small>Hold din streak på ${plural(cur,'dag','dage')}</small>` : '<small>Dagens program tager kun få minutter</small>'}</div>`;
+    banner = `<div class="banner${late && st==='none' ? ' late' : ''}">${st==='part' ? 'I gang – '+p.done+' af '+p.total+' lavet' : 'Ikke lavet endnu i dag'}${cur ? `<small>🔥 Hold din streak på ${plural(cur,'dag','dage')}</small>` : '<small>Dagens program tager kun få minutter</small>'}</div>`;
   } else banner = st === 'part' ? `<div class="banner">Delvist lavet – ${p.done} af ${p.total}</div>` : `<div class="banner late">Intet registreret<small>Du kan godt krydse af bagud</small></div>`;
 
   const groups = [...new Set(visible(D).map(e => e.group))];
   const blocks = groups.map(g => {
     const ex = visible(D).filter(e => e.group === g);
-    const checks = ex.filter(e => e.type === 'check').map(e => {
-      const on = !!(D.checks[s] && D.checks[s][e.id]);
-      return `<button class="check${on?' on':''}" data-act="toggle" data-id="${esc(e.id)}" aria-pressed="${on}"><span class="box">${on?CHECK:''}</span><span class="t">${esc(e.name)}</span></button>`;
-    }).join('');
-    const reps = ex.filter(e => e.type === 'reps').map(e => {
+    const items = ex.map(e => {
+      const sk = exStreak(D,t,e);
+      if (e.type === 'check') {
+        const on = !!(D.checks[s] && D.checks[s][e.id]);
+        return `<div class="item"><button class="check${on?' on':''}" data-act="toggle" data-id="${esc(e.id)}" aria-pressed="${on}"><span class="box">${on?CHECK:''}</span><span class="t">${esc(e.name)}</span>${fireHtml(sk)}</button></div>`;
+      }
       const arr = (D.vals[s] && D.vals[s][e.id]) || [];
       const tot = sum(arr), goal = e.rounds*e.reps;
       if (drafts[e.id] == null) drafts[e.id] = e.reps;
       const chips = arr.length ? arr.map((n,i) => { const k = 'del:'+s+':'+e.id+':'+i; const a = armed.key === k;
         return `<button class="chip${a?' armed':''}" data-act="delround" data-id="${esc(e.id)}" data-i="${i}">${a?'Slet runde '+(i+1)+'?':'Runde '+(i+1)+': '+n} <span aria-hidden="true">×</span></button>`; }).join('') : '<span class="chip none">Ingen runder endnu</span>';
-      return `<div class="rep"><div class="rephead"><b>${esc(e.name)}</b><span class="muted">Mål ${e.rounds} × ${e.reps}</span></div>
+      return `<div class="item rep"><div class="rephead"><span class="box" style="${tot>=goal?'background:var(--green);border-color:var(--green)':''}">${tot>=goal?CHECK:''}</span><div style="flex:1"><b>${esc(e.name)}</b><div class="muted">Mål ${e.rounds} × ${e.reps} · i dag: ${tot}</div></div>${fireHtml(sk)}</div>
         <div class="chips">${chips}</div>
         <div class="row"><div class="stepper"><button data-act="adj" data-id="${esc(e.id)}" data-d="-1" aria-label="Færre">−</button><output>${drafts[e.id]}</output><button data-act="adj" data-id="${esc(e.id)}" data-d="1" aria-label="Flere">+</button></div>
         <button class="btn${tot>=goal?' ghost':''}" data-act="addround" data-id="${esc(e.id)}">Læg runde til</button></div>
         <div class="progress" style="margin-top:12px"><i style="width:${Math.min(100,Math.round(tot/goal*100))}%"></i></div><div class="muted">${tot} af ${goal} i alt${tot>goal?' – ekstra':''}</div></div>`;
     }).join('');
-    return `<section class="card"><h2>${esc(g)}</h2>${checks}${reps}</section>`;
+    return `<h2 class="gh"><span class="gi">${gIcon(g)}</span>${esc(g)}</h2>${items}`;
   }).join('');
+
+  // Cykel
+  const todayRides = ridesOn(D,s);
+  const wk = rideSum(ridePeriod(D,t,'uge'));
+  const bike = `<h2 class="gh"><span class="gi">🚴‍♂️</span>Cykel</h2>
+    <div class="item" style="padding:14px 16px">
+      ${todayRides.length ? todayRides.map(r => `<button class="ride" data-act="editride" data-id="${esc(r.id)}"><span class="rt">🚴‍♂️</span><span>${rideLine(r)}</span></button>`).join('') : '<p class="muted" style="margin:2px 0 0">Ingen tur registreret '+(s===t?'i dag':'denne dag')+'.</p>'}
+      <p class="muted" style="margin:10px 0 0">Denne uge: ${plural(wk.n,'tur','ture')} · ${fmtKm(wk.km)} km · ${fmtInt(wk.hm)} hm</p>
+      <button class="btn" data-act="newride">＋ Registrér cykeltur</button></div>`;
 
   return `<div class="datebar"><button class="nav" data-act="day" data-d="-1" aria-label="Forrige dag">‹</button>
     <div><b>${dayLabel(s)}</b><small>${s===t?'I dag':s===addDays(t,-1)?'I går':shortDate(s)}</small></div>
     <button class="nav" data-act="day" data-d="1" aria-label="Næste dag" ${s>=t?'disabled':''}>›</button></div>
     ${banner}
-    <div class="progress"><i style="width:${p.total?Math.round(p.done/p.total*100):0}%"></i></div><p class="muted" style="margin:0 0 12px">${p.done} af ${p.total} øvelser</p>
+    <div class="card" style="padding:14px 16px"><div class="rephead"><b style="font-size:22px">${p.done} af ${p.total} øvelser</b><span class="muted" style="font-size:18px">${pct}%</span></div><div class="progress" style="margin-top:10px;height:10px"><i style="width:${pct}%"></i></div></div>
     ${blocks || '<div class="card">Ingen øvelser. Tilføj dem under Mere.</div>'}
-    ${s===t && st!=='full' ? '<button class="btn green huge" data-act="gotrain">Start træning</button>' : ''}
+    ${s===t && st!=='full' ? '<button class="btn green huge" data-act="gotrain">⏱️ Start træning</button>' : ''}
+    ${bike}
     ${s!==t ? '<button class="btn ghost" data-act="gotoday">Tilbage til i dag</button>' : ''}
-    <button class="btn light" data-act="rest">${isRest(D,s)?'Fjern hviledag':'Marker som hviledag'}</button>`;
+    <button class="btn light" data-act="rest">${isRest(D,s)?'Fjern hviledag':'😴 Marker som hviledag'}</button>`;
 }
 
 function liveHeader(){
@@ -419,8 +533,8 @@ function vTraen(){
     const rounds = {};
     q.filter(x => x.kind==='round').forEach(x => rounds[x.id] = (rounds[x.id]||0)+1);
     const lines = [];
-    if (checks) lines.push(`<li><span>Mobilitet</span><span>${plural(checks,'øvelse','øvelser')}</span></li>`);
-    Object.keys(rounds).forEach(id => { const e = exById(id); lines.push(`<li><span>${esc(e.name)}</span><span>${rounds[id]} × ${e.reps}</span></li>`); });
+    if (checks) lines.push(`<li><span>💃 Smidighed</span><span>${plural(checks,'øvelse','øvelser')}</span></li>`);
+    Object.keys(rounds).forEach(id => { const e = exById(id); lines.push(`<li><span>${gIcon(e.group)} ${esc(e.name)}</span><span>${rounds[id]} × ${e.reps}</span></li>`); });
     const todays = D.sessions.filter(s => s.date === t && s.done).length;
     return `<section class="card"><h2>Live-session</h2><h3>${extra ? 'Dagens program er klaret' : p.done ? 'Resten af dagens program' : 'Dagens program'}</h3>
       ${extra ? '<p class="muted">Vil du tage en ekstra omgang, kører vi hele programmet igen.</p>' : ''}
@@ -446,7 +560,7 @@ function vTraen(){
   }
   const st = S.queue[S.i], e = exById(st.id);
   if (st.kind === 'check') {
-    return `<section class="card">${liveHeader()}<div class="live-name">${esc(e.name)}</div><p class="muted">${esc(e.group)}</p>
+    return `<section class="card">${liveHeader()}<div class="live-name">${gIcon(e.group)} ${esc(e.name)}</div><p class="muted">${esc(e.group)}</p>
       <button class="btn green huge" data-act="stepdone">Færdig</button>
       <button class="btn light" data-act="skip">Spring over</button></section>${abort}`;
   }
@@ -454,6 +568,67 @@ function vTraen(){
     <button class="tap${S.count>=st.target?' met':''}" data-act="inc" id="tap"><b id="cnt">${S.count}</b><span>${S.count>=st.target?'Mål nået – tryk "Runde færdig"':'Tryk for hver gentagelse'}</span></button>
     <div class="row"><button class="btn light" data-act="dec" style="flex:0 0 96px">−1</button><button class="btn green" data-act="stepdone" ${S.count?'':'disabled'}>Runde færdig</button></div>
     <button class="btn light" data-act="settarget">Sæt til ${st.target}</button></section>${abort}`;
+}
+
+const parseNum = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : 0; };
+function blankRide(date){ return {id:null, date:date || todayStr(), type:D.settings.rideType || 'racer', km:'', h:'', m:'', hm:''}; }
+function rideFormSec(f){ return (parseInt(f.h,10)||0)*3600 + (parseInt(f.m,10)||0)*60; }
+function rideLiveText(f){ const km = parseNum(f.km), sec = rideFormSec(f); return km > 0 && sec > 0 ? 'Gennemsnit: '+fmtKm(km/(sec/3600))+' km/t' : 'Skriv km og tid, så beregnes gennemsnitsfarten.'; }
+function rideWeekStreak(D,t){
+  const weeks = new Set(rides(D).filter(r => r.km > 0 || r.sec > 0).map(r => monday(r.date)));
+  if (!weeks.size) return {current:0, longest:0};
+  let w = monday(t), cur = 0;
+  if (!weeks.has(w)) w = addDays(w,-7);
+  while (weeks.has(w)) { cur++; w = addDays(w,-7); }
+  let longest = 0, run = 0, prev = null;
+  [...weeks].sort().forEach(x => { run = (prev && addDays(prev,7) === x) ? run+1 : 1; if (run > longest) longest = run; prev = x; });
+  return {current:cur, longest};
+}
+const PERIODS = {uge:'Uge', maaned:'Måned', aar:'År', alt:'Alt'};
+function vCykel(){
+  const t = todayStr();
+  if (!rideForm) rideForm = blankRide(t);
+  const f = rideForm, editing = !!f.id;
+  const ws = rideWeekStreak(D,t);
+  const sel = ridePeriod(D,t,ridePeriodSel), sm = rideSum(sel);
+  const byType = Object.keys(RIDE_TYPES).map(k => { const x = rideSum(sel.filter(r => r.type === k)); return `<li><span><span class="badge ${k}" style="margin:0 6px 0 0">${RIDE_TYPES[k]}</span>${plural(x.n,'tur','ture')}</span><span>${fmtKm(x.km)} km · ${fmtInt(x.hm)} hm</span></li>`; }).join('');
+  const rec = rideRecords(D);
+  const recLine = (lbl, r, val) => `<li><span>${lbl}</span><span>${r ? val(r)+'<br><span class="muted" style="font-weight:400">'+shortDate(r.date)+' · '+RIDE_TYPES[r.type]+'</span>' : '–'}</span></li>`;
+  const recent = rides(D).slice().sort((a,b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.upd||0)-(a.upd||0)).slice(0,20);
+  const delKey = 'delride:'+f.id;
+  return `<section class="card"><h2>${editing ? 'Ret cykeltur' : 'Ny cykeltur'}</h2>
+      <label class="field"><span>Dato</span><input type="date" data-rf="date" value="${esc(f.date)}" max="${t}"></label>
+      <div class="field"><span class="muted">Type</span><div class="seg" style="margin-top:4px">${Object.keys(RIDE_TYPES).map(k => `<button data-act="ridetype" data-t="${k}" class="${f.type===k?'on':''}">${RIDE_TYPES[k]}</button>`).join('')}</div></div>
+      <div class="fields" style="margin-top:12px">
+        <label class="field"><span>Km</span><input class="num" type="text" inputmode="decimal" data-rf="km" value="${esc(f.km)}" placeholder="0,0"></label>
+        <label class="field"><span>Højdemeter</span><input class="num" type="text" inputmode="numeric" data-rf="hm" value="${esc(f.hm)}" placeholder="0"></label>
+        <label class="field"><span>Tid – timer</span><input class="num" type="text" inputmode="numeric" data-rf="h" value="${esc(f.h)}" placeholder="0"></label>
+        <label class="field"><span>Tid – minutter</span><input class="num" type="text" inputmode="numeric" data-rf="m" value="${esc(f.m)}" placeholder="0"></label>
+      </div>
+      <p class="muted" id="rlive" style="margin:12px 0 0">${rideLiveText(f)}</p>
+      <button class="btn green huge" data-act="saveride">${editing ? 'Gem ændringer' : '🚴‍♂️ Gem tur'}</button>
+      ${editing ? `<div class="row"><button class="btn light" data-act="cancelride">Annullér</button><button class="btn light" data-act="delride" style="${armed.key===delKey?'border-color:#c0392b;color:#8a1c1c':''}">${armed.key===delKey?'Tryk igen for at slette':'Slet tur'}</button></div>` : ''}
+    </section>
+    <section class="card"><h2>Overblik</h2>
+      <div class="rephead" style="margin-bottom:12px"><b>${ws.current ? '🔥 ' : ''}${plural(ws.current,'uge','uger')} i træk med cykling</b><span class="muted">rekord ${ws.longest}</span></div>
+      <div class="seg">${Object.keys(PERIODS).map(k => `<button data-act="rperiod" data-p="${k}" class="${ridePeriodSel===k?'on':''}">${PERIODS[k]}</button>`).join('')}</div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="stat hero"><b>${fmtKm(sm.km)}</b><span>km</span></div>
+        <div class="stat"><b>${sm.n}</b><span>ture</span></div>
+        <div class="stat"><b>${fmtHM(sm.sec)}</b><span>timer i sadlen</span></div>
+        <div class="stat"><b>${fmtInt(sm.hm)}</b><span>højdemeter</span></div>
+        <div class="stat"><b>${sm.n ? fmtKm(sm.km/sm.n) : '0'}</b><span>km pr. tur</span></div>
+        <div class="stat"><b>${sm.kmh ? fmtKm(sm.kmh) : '–'}</b><span>gns. km/t</span></div>
+      </div>
+      <ul class="list" style="margin-top:8px">${byType}</ul></section>
+    <section class="card"><h2>Rekorder</h2><ul class="list">
+      ${recLine('Længste tur', rec.km, r => fmtKm(r.km)+' km')}
+      ${recLine('Flest højdemeter', rec.hm, r => fmtInt(r.hm)+' hm')}
+      ${recLine('Længste tid', rec.sec, r => fmtHM(r.sec)+' t')}
+      ${recLine('Hurtigste (min. 10 km/30 min)', rec.kmh, r => fmtKm(r.km/(r.sec/3600))+' km/t')}
+    </ul></section>
+    <section class="card"><h2>Seneste ture</h2>
+      ${recent.length ? recent.map(r => `<button class="ride" data-act="editride" data-id="${esc(r.id)}"><span class="rt">🚴‍♂️</span><span><span class="m">${dayLabel(r.date)}</span>${rideLine(r)}</span><span class="sp">›</span></button>`).join('') : '<p class="muted">Ingen ture endnu. Tryk på en tur for at rette den.</p>'}</section>`;
 }
 
 function vStat(){
@@ -468,14 +643,13 @@ function vStat(){
   }
   const head = `<div class="week"><span></span>${DAYS_SHORT.map(d=>`<span class="lbl" style="text-align:center">${d}</span>`).join('')}</div>`;
   const repsEx = D.exercises.filter(e => e.type === 'reps');
-  const checkEx = D.exercises.filter(e => e.type === 'check');
   const tot = repsEx.map(e => { const n = r.perEx[e.id];
     return `<div class="stat"><b>${n}</b><span>${esc(e.name)} i alt</span></div><div class="stat"><b>${r.trainDays ? (n/r.trainDays).toFixed(1).replace('.',',') : '0'}</b><span>${esc(e.name)} pr. træningsdag</span></div>`; }).join('');
   const recs = repsEx.map(e => { const x = r.recDay[e.id]; return `<li><span>Flest ${esc(e.name.toLowerCase())} på én dag</span><span>${x.n ? x.n+' ('+shortDate(x.date)+')' : '–'}</span></li>`; }).join('');
-  return `<section class="card"><h2>Streak</h2><div class="grid2">
-      <div class="stat hero"><b>${sk.current}</b><span>dage i træk nu</span></div>
+  return `<section class="card"><h2>Samlet streak</h2><div class="grid2">
+      <div class="stat hero"><b>${sk.current?'🔥 ':''}${sk.current}</b><span>dage i træk nu</span></div>
       <div class="stat"><b>${sk.longest}</b><span>længste streak</span></div></div>
-      <p class="muted" style="margin-bottom:0">Hviledage afbryder ikke en streak.</p></section>
+      <p class="muted" style="margin-bottom:0">Alle øvelser og cykelture tæller. Hviledage afbryder ikke en streak.</p></section>
     <section class="card"><h2>Ugeoversigt</h2>${head}${weeks.join('')}
       <div class="legend"><span><i style="background:var(--green)"></i>Klaret</span><span><i style="background:#c9d5ea"></i>Delvist</span><span><i style="background:var(--line)"></i>Hviledag</span><span><i style="background:var(--bg);box-shadow:inset 0 0 0 1px #ccc"></i>Ikke trænet</span></div></section>
     <section class="card"><h2>Totaler og gennemsnit</h2><div class="grid2">
@@ -484,7 +658,14 @@ function vStat(){
       ${tot}
       <div class="stat"><b>${r.sessions}</b><span>live-sessioner</span></div>
       <div class="stat"><b>${r.avgScore ? r.avgScore.toFixed(1).replace('.',',') : '–'}</b><span>gns. score (1-5)</span></div></div>
-      ${checkEx.length ? `<ul class="list" style="margin-top:10px">${checkEx.map(e=>`<li><span>${esc(e.name)}${e.hidden?' (skjult)':''}</span><span>${plural(r.perEx[e.id],'dag','dage')}</span></li>`).join('')}</ul>` : ''}</section>
+      </section>
+    <section class="card"><h2>Pr. øvelse</h2><ul class="list">${D.exercises.map(e => { const x = exStreak(D,t,e);
+        return `<li><span>${gIcon(e.group)} ${esc(e.name)}${e.hidden?' (skjult)':''}<br><span class="muted">${e.type==='check' ? plural(r.perEx[e.id],'dag','dage') : r.perEx[e.id]+' i alt'}</span></span><span>${x.current?'🔥 ':''}${x.current}<br><span class="muted" style="font-weight:400">rekord ${x.longest}</span></span></li>`; }).join('')}</ul></section>
+    ${(() => { const y = rideSum(ridePeriod(D,t,'aar')); const ws = rideWeekStreak(D,t);
+      return `<section class="card"><h2>🚴‍♂️ Cykel i år</h2><div class="grid2">
+        <div class="stat"><b>${fmtKm(y.km)}</b><span>km</span></div><div class="stat"><b>${y.n}</b><span>ture</span></div>
+        <div class="stat"><b>${fmtInt(y.hm)}</b><span>højdemeter</span></div><div class="stat"><b>${ws.current?'🔥 ':''}${ws.current}</b><span>uger i træk (rekord ${ws.longest})</span></div></div>
+        <button class="btn ghost" data-act="gocykel">Se alt under Cykel</button></section>`; })()}
     <section class="card"><h2>Rekorder</h2><ul class="list">${recs}
       <li><span>Længste streak</span><span>${plural(sk.longest,'dag','dage')}</span></li>
       <li><span>Bedste uge</span><span>${r.bestWeek ? r.bestWeek+' af 7 ('+r.bestWeekLabel+')' : '–'}</span></li>
@@ -497,7 +678,7 @@ function vMere(){
       <input type="text" value="${esc(e.name)}" data-ch="name" data-id="${esc(e.id)}" aria-label="Navn">
       ${e.type==='reps' ? `<div class="goal"><div><label>Runder</label><div class="stepper sm"><button data-act="goal" data-id="${esc(e.id)}" data-f="rounds" data-d="-1">−</button><output>${e.rounds}</output><button data-act="goal" data-id="${esc(e.id)}" data-f="rounds" data-d="1">+</button></div></div>
         <div><label>Gentagelser</label><div class="stepper sm"><button data-act="goal" data-id="${esc(e.id)}" data-f="reps" data-d="-1">−</button><output>${e.reps}</output><button data-act="goal" data-id="${esc(e.id)}" data-f="reps" data-d="1">+</button></div></div></div>` : ''}
-      <div class="tools"><span class="muted" style="flex:1">${esc(e.group)} · ${e.type==='reps'?'antal i runder':'afkrydsning'}</span>
+      <div class="tools"><span class="muted" style="flex:1">${gIcon(e.group)} ${esc(e.group)} · ${e.type==='reps'?'antal i runder':'afkrydsning'}</span>
         <button class="s" data-act="mv" data-id="${esc(e.id)}" data-d="-1" ${i===0?'disabled':''} aria-label="Flyt op">↑</button>
         <button class="s" data-act="mv" data-id="${esc(e.id)}" data-d="1" ${i===D.exercises.length-1?'disabled':''} aria-label="Flyt ned">↓</button>
         <button class="s" data-act="hide" data-id="${esc(e.id)}">${e.hidden?'Vis':'Skjul'}</button></div></div>`).join('');
@@ -512,7 +693,7 @@ function vMere(){
     <section class="card"><h2>Øvelser og dagsmål</h2>${exRows}
       <h3 style="margin-top:14px">Ny øvelse</h3>
       <label class="field"><span>Navn</span><input type="text" id="newname" value="${esc(newEx.name)}" placeholder="Fx Planke"></label>
-      <label class="field"><span>Måles som</span><select id="newtype"><option value="check"${newEx.type==='check'?' selected':''}>Afkrydsning (mobilitet)</option><option value="reps"${newEx.type==='reps'?' selected':''}>Antal i runder (styrke)</option></select></label>
+      <label class="field"><span>Måles som</span><select id="newtype"><option value="check"${newEx.type==='check'?' selected':''}>Afkrydsning (💃 smidighed)</option><option value="reps"${newEx.type==='reps'?' selected':''}>Antal i runder (🏋️‍♂️ styrke)</option></select></label>
       <button class="btn" data-act="addex">Tilføj øvelse</button>
       <p class="muted">Skjulte øvelser beholder deres historik i statistikken.</p></section>
     <section class="card"><h2>Backup og flet</h2>
@@ -527,11 +708,11 @@ function vMere(){
     <p class="muted" style="text-align:center">Claus' daglige · version ${VERSION} · dataskema v${D.v}</p>`;
 }
 
-const VIEWS = {idag:vIdag, traen:vTraen, stat:vStat, mere:vMere};
+const VIEWS = {idag:vIdag, traen:vTraen, cykel:vCykel, stat:vStat, mere:vMere};
 function render(){
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === view));
   const t = todayStr(), sk = streaks(D,t).current;
-  $('#sub').textContent = view==='traen' && S ? 'Session i gang' : (sk ? 'Streak: '+plural(sk,'dag','dage') : dayLabel(t));
+  $('#sub').textContent = view==='traen' && S ? 'Session i gang' : (sk ? '🔥 Streak: '+plural(sk,'dag','dage') : dayLabel(t));
   $('#main').innerHTML = VIEWS[view]();
 }
 
@@ -589,7 +770,7 @@ const ACT = {
   mv(b){ const i = D.exercises.findIndex(e => e.id === b.dataset.id), j = i + +b.dataset.d; if (j < 0 || j >= D.exercises.length) return; const [x] = D.exercises.splice(i,1); D.exercises.splice(j,0,x); x.upd = Date.now(); save(); render(); },
   hide(b){ const e = exById(b.dataset.id); e.hidden = !e.hidden; e.upd = Date.now(); save(); render(); },
   addex(){ const name = ($('#newname').value||'').trim(), type = $('#newtype').value; if (!name) { toast('Skriv et navn først'); return; }
-    D.exercises.push(type==='reps' ? {id:uid(), name, type, group:'Styrke', rounds:2, reps:10, upd:Date.now()} : {id:uid(), name, type, group:'Mobilitet', upd:Date.now()});
+    D.exercises.push(type==='reps' ? {id:uid(), name, type, group:'Styrke', rounds:2, reps:10, upd:Date.now()} : {id:uid(), name, type, group:'Smidighed', upd:Date.now()});
     newEx = {name:'', type:'check'}; save(); toast(name+' er tilføjet'); render(); },
   export(){ const box = $('#exportbox'); box.value = exportText(); box.style.display = 'block'; box.focus(); box.select();
     const done = () => toast('Backup er kopieret – sæt den ind i en note eller mail');
@@ -597,16 +778,38 @@ const ACT = {
     else { try { document.execCommand('copy'); done(); } catch(e) { toast('Markér teksten og kopiér den'); } } },
   exportfile(){ const blob = new Blob([exportText()], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'claus-daglige-backup-'+todayStr()+'.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast('Backup-filen er gemt i Downloads'); },
   import(){ doImport($('#importbox').value); },
+  gocykel(){ view = 'cykel'; render(); window.scrollTo(0,0); },
+  newride(){ rideForm = blankRide(dayView); view = 'cykel'; render(); window.scrollTo(0,0); },
+  editride(b){ const r = D.rides.find(x => x.id === b.dataset.id); if (!r) return;
+    rideForm = {id:r.id, date:r.date, type:r.type, km:r.km ? String(Math.round(r.km*10)/10).replace('.',',') : '', h:r.sec ? String(Math.floor(r.sec/3600)) : '', m:r.sec ? String(Math.round((r.sec%3600)/60)) : '', hm:r.hm ? String(r.hm) : ''};
+    view = 'cykel'; render(); window.scrollTo(0,0); },
+  ridetype(b){ rideForm.type = b.dataset.t; render(); },
+  rperiod(b){ ridePeriodSel = b.dataset.p; render(); },
+  cancelride(){ rideForm = blankRide(todayStr()); render(); },
+  saveride(){
+    const f = rideForm, t = todayStr();
+    const km = parseNum(f.km), hm = Math.round(parseNum(f.hm)), sec = rideFormSec(f);
+    if (!(km > 0) && !(sec > 0)) { toast('Skriv km og/eller tid først'); return; }
+    if (km > 1000 || hm > 20000 || sec > 48*3600 || km < 0 || hm < 0 || sec < 0) { toast('Tjek tallene – noget ser forkert ud'); return; }
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(f.date) && f.date <= t ? f.date : t;
+    const rec = {date, type:f.type, km:Math.round(km*100)/100, sec, hm, upd:Date.now()};
+    if (f.id) { const r = D.rides.find(x => x.id === f.id); if (r) Object.assign(r, rec); }
+    else D.rides.push({id:uid(), ...rec});
+    D.settings.rideType = f.type;
+    save(); toast((f.id ? 'Turen er rettet: ' : 'Turen er gemt: ')+fmtKm(km)+' km'); rideForm = blankRide(t); render(); },
+  delride(){ const id = rideForm && rideForm.id; if (!id) return; if (!arm('delride:'+id, 'Tryk igen for at slette turen')) return;
+    const r = D.rides.find(x => x.id === id); if (r) { r.deleted = true; r.upd = Date.now(); save(); }
+    rideForm = blankRide(todayStr()); toast('Turen er slettet'); render(); },
   install(){ if (!installEvt) return; installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); }
 };
 function exportText(){ return JSON.stringify({...D, app:KEY, exportedAt:new Date().toISOString()}); }
 function doImport(text){
   let obj;
   try { obj = JSON.parse((text||'').trim()); } catch(e) { toast('Det ligner ikke en backup – kopierede du hele teksten?'); return false; }
-  if (!isObj(obj) || !(obj.checks || obj.vals || obj.exercises || obj.sessions)) { toast('Det ligner ikke en backup fra denne app'); return false; }
+  if (!isObj(obj) || !(obj.checks || obj.vals || obj.exercises || obj.sessions || obj.rides)) { toast('Det ligner ikke en backup fra denne app'); return false; }
   const res = merge(D, obj); D = res.data; save();
   const box = $('#importbox'); if (box) box.value = '';
-  toast('Flettet: '+plural(res.n.days,'dag','dage')+', '+plural(res.n.sessions,'session','sessioner')+', '+plural(res.n.ex,'øvelse','øvelser')+' nye');
+  toast('Flettet: '+plural(res.n.days,'dag','dage')+', '+plural(res.n.sessions,'session','sessioner')+', '+plural(res.n.rides,'cykeltur','cykelture')+', '+plural(res.n.ex,'øvelse','øvelser')+' nye');
   render(); return true;
 }
 
@@ -620,9 +823,14 @@ document.addEventListener('change', e => {
   if (el.dataset.ch === 'name') { const ex = exById(el.dataset.id); const v = el.value.trim(); if (v) { ex.name = v; ex.upd = Date.now(); save(); } }
   else if (el.dataset.ch === 'reminder') { if (/^\d{2}:\d{2}$/.test(el.value)) { D.settings.reminder = el.value; save(); render(); } }
   else if (el.id === 'newtype') newEx.type = el.value;
+  else if (el.dataset.rf === 'date' && rideForm) rideForm.date = el.value;
   else if (el.id === 'importfile' && el.files && el.files[0]) { const r = new FileReader(); r.onload = () => doImport(String(r.result)); r.readAsText(el.files[0]); el.value = ''; }
 });
-document.addEventListener('input', e => { if (e.target.id === 'newname') newEx.name = e.target.value; });
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'newname') newEx.name = el.value;
+  else if (el.dataset && el.dataset.rf && rideForm) { rideForm[el.dataset.rf] = el.value; const l = $('#rlive'); if (l) l.textContent = rideLiveText(rideForm); }
+});
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   const t = todayStr();
@@ -634,7 +842,7 @@ window.addEventListener('storage', e => { if (e.key === KEY) { D = load(); rende
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view === 'mere') render(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
-window.CB = {migrate, merge, streaks, status, stats, buildQueue, newSession, stepDone, stepSkip, finishSession, load, defaults, addDays, ACT, doImport, get D(){ return D; }, set D(x){ D = x; }, get S(){ return S; }, render, KEY};
+window.CB = {migrate, merge, streaks, exStreak, rideSum, ridePeriod, rideRecords, rideWeekStreak, status, stats, buildQueue, newSession, stepDone, stepSkip, finishSession, load, defaults, addDays, ACT, doImport, get D(){ return D; }, set D(x){ D = x; }, get S(){ return S; }, render, KEY};
 render();
 </script>
 </body>
